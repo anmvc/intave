@@ -12,7 +12,7 @@
 package de.jpx3.intave.check.other.protocolscanner;
 
 import com.comphenix.protocol.events.PacketContainer;
-import com.comphenix.protocol.events.PacketEvent;
+import com.github.retrooper.packetevents.event.ProtocolPacketEvent;
 import com.comphenix.protocol.wrappers.EnumWrappers;
 import de.jpx3.intave.IntavePlugin;
 import de.jpx3.intave.check.CheckPart;
@@ -36,7 +36,7 @@ public final class InvalidRelease extends CheckPart<ProtocolScanner> {
 	}
 
 	@PacketSubscription(packetsIn = BLOCK_DIG)
-	public void checkValidateRelease(PacketEvent event) {
+	public void checkValidateRelease(ProtocolPacketEvent event) {
 		PacketContainer packet = event.getPacket();
 		Player player = event.getPlayer();
 		User user = userOf(player);

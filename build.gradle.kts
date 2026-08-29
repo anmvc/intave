@@ -63,6 +63,7 @@ repositories {
   maven { url = uri("https://oss.sonatype.org/content/repositories/central") }
   maven("https://repo.opencollab.dev/maven-snapshots")
   maven("https://repo.codemc.io/repository/maven-releases/")
+  maven("https://repo.codemc.io/repository/maven-snapshots/")
 }
 
 dependencies {
@@ -105,6 +106,7 @@ dependencies {
   compileOnly("org.geysermc.floodgate:api:2.0-SNAPSHOT")
 
   // packetevents
+  compileOnly("com.github.retrooper:packetevents-api:2.13.0")
   compileOnly("com.github.retrooper:packetevents-spigot:2.13.0")
 
   testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
@@ -136,7 +138,7 @@ bukkit {
 
   main = "de.jpx3.intave.IntavePlugin"
   apiVersion = "1.13"
-  softDepend = listOf("packetevents", "ProtocolLib", "ViaVersion")
+  softDepend = listOf("PacketEvents", "ViaVersion")
 
   commands { register("intave") { aliases = listOf("iac") } }
 
