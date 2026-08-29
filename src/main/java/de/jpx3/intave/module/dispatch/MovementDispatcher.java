@@ -15,7 +15,7 @@ import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.ProtocolManager;
 import com.comphenix.protocol.events.PacketContainer;
-import com.comphenix.protocol.events.PacketEvent;
+import com.github.retrooper.packetevents.event.ProtocolPacketEvent;
 import com.comphenix.protocol.reflect.StructureModifier;
 import com.comphenix.protocol.wrappers.EnumWrappers;
 import de.jpx3.intave.IntaveControl;
@@ -334,7 +334,7 @@ public final class MovementDispatcher extends Module {
       RESPAWN
     }
   )
-  public void sentRespawn(PacketEvent event) {
+  public void sentRespawn(ProtocolPacketEvent event) {
     Player player = event.getPlayer();
     User user = UserRepository.userOf(player);
     MetadataBundle meta = user.meta();
@@ -374,7 +374,7 @@ public final class MovementDispatcher extends Module {
       FLYING, LOOK, POSITION, POSITION_LOOK, VEHICLE_MOVE
     }
   )
-  public void receiveMovement(PacketEvent event) {
+  public void receiveMovement(ProtocolPacketEvent event) {
     PacketLogging logging = Modules.tracker().packetLogging();
 
     Player player = event.getPlayer();
@@ -825,7 +825,7 @@ public final class MovementDispatcher extends Module {
       STEER_VEHICLE
     }
   )
-  public void receiveClientKeys(PacketEvent event) {
+  public void receiveClientKeys(ProtocolPacketEvent event) {
     Player player = event.getPlayer();
     User user = UserRepository.userOf(player);
     MovementMetadata movementData = user.meta().movement();
@@ -869,7 +869,7 @@ public final class MovementDispatcher extends Module {
       UPDATE_HEALTH
     }
   )
-  public void catchFoodUpdate(PacketEvent event) {
+  public void catchFoodUpdate(ProtocolPacketEvent event) {
     Player player = event.getPlayer();
     User user = UserRepository.userOf(player);
     Integer originalFoodLevel = event.getPacket().getIntegers().read(0);
@@ -892,7 +892,7 @@ public final class MovementDispatcher extends Module {
     }
   )
   public void sentWorldBorderUpdate(
-    User user, PacketEvent event
+    User user, ProtocolPacketEvent event
   ) {
     user.tickFeedback(() -> {
 	    try (
@@ -909,7 +909,7 @@ public final class MovementDispatcher extends Module {
     packetsOut = USE_BED
   )
   public void playerBedUseCommand(
-    User user, BedUseReader reader, PacketEvent event
+    User user, BedUseReader reader, ProtocolPacketEvent event
   ) {
     if (!reader.targetEntityIdIsSameAs(user)) {
       return;
@@ -925,7 +925,7 @@ public final class MovementDispatcher extends Module {
     packetsOut = {ANIMATION}
   )
   public void playerAnimationCommand(
-    User user, AnimationReader reader, PacketEvent event
+    User user, AnimationReader reader, ProtocolPacketEvent event
   ) {
     if (!reader.targetEntityIdIsSameAs(user)) {
       return;
@@ -957,7 +957,7 @@ public final class MovementDispatcher extends Module {
     User user, Player player,
     EntityVelocityReader reader,
     Cancellable cancellable,
-    PacketEvent event
+    ProtocolPacketEvent event
   ) {
     if (reader.entityId() == player.getEntityId()) {
       Motion motion = reader.motion();
@@ -1044,7 +1044,7 @@ public final class MovementDispatcher extends Module {
   )
   public void sentExplosion(
     User user, ExplosionReader reader,
-    PacketEvent event
+    ProtocolPacketEvent event
   ) {
     MovementMetadata movement = user.meta().movement();
     Motion knockback = reader.motion();
@@ -1098,7 +1098,7 @@ public final class MovementDispatcher extends Module {
     packetsOut = BLOCK_ACTION
   )
   public void onBlockAction(
-    User user, BlockActionReader reader, PacketEvent event
+    User user, BlockActionReader reader, ProtocolPacketEvent event
   ) {
     Player player = user.player();
     MovementMetadata movement = user.meta().movement();
@@ -1188,7 +1188,7 @@ public final class MovementDispatcher extends Module {
 
   private void queueShulkerBoxAction(
     User user,
-    PacketEvent event,
+    ProtocolPacketEvent event,
     BlockPosition position,
     Direction direction,
     boolean opening
@@ -1258,7 +1258,7 @@ public final class MovementDispatcher extends Module {
 
   private void queuePistonAction(
     User user,
-    PacketEvent event,
+    ProtocolPacketEvent event,
     BlockPosition pistonPosition,
     boolean extending,
     Direction facing
@@ -1425,7 +1425,7 @@ public final class MovementDispatcher extends Module {
     }
   )
   public void onInputs(
-    PacketEvent event
+    ProtocolPacketEvent event
   ) {
     PacketContainer packet = event.getPacket();
     Player player = event.getPlayer();

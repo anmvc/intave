@@ -16,7 +16,7 @@ import ac.intave.samples.share.Position;
 import ac.intave.samples.share.Rotation;
 import ac.intave.samples.share.SlotUpdate;
 import com.comphenix.protocol.events.PacketContainer;
-import com.comphenix.protocol.events.PacketEvent;
+import com.github.retrooper.packetevents.event.ProtocolPacketEvent;
 import com.comphenix.protocol.wrappers.EnumWrappers;
 import de.jpx3.intave.module.linker.packet.ListenerPriority;
 import de.jpx3.intave.module.linker.packet.PacketEventSubscriber;
@@ -52,7 +52,7 @@ public final class PacketEventDispatch implements PacketEventSubscriber {
       ARM_ANIMATION
     }
   )
-  public void onClick(PacketEvent event) {
+  public void onClick(ProtocolPacketEvent event) {
     Player player = event.getPlayer();
     User user = UserRepository.userOf(player);
     // The samples factory returns a shared singleton, but recording offsets are event-local.
@@ -66,7 +66,7 @@ public final class PacketEventDispatch implements PacketEventSubscriber {
       ATTACK_ENTITY, USE_ENTITY
     }
   )
-  public void onUse(PacketEvent event) {
+  public void onUse(ProtocolPacketEvent event) {
     Player player = event.getPlayer();
     User user = UserRepository.userOf(player);
     PacketContainer packet = event.getPacket();
@@ -87,7 +87,7 @@ public final class PacketEventDispatch implements PacketEventSubscriber {
       FLYING, LOOK, POSITION, POSITION_LOOK, VEHICLE_MOVE
     }
   )
-  public void receiveMovement(PacketEvent event) {
+  public void receiveMovement(ProtocolPacketEvent event) {
     Player player = event.getPlayer();
     User user = UserRepository.userOf(player);
     MovementMetadata movement = user.meta().movement();
@@ -134,7 +134,7 @@ public final class PacketEventDispatch implements PacketEventSubscriber {
       HELD_ITEM_SLOT_IN
     }
   )
-  public void receiveHeldItemSlot(PacketEvent event) {
+  public void receiveHeldItemSlot(ProtocolPacketEvent event) {
     Player player = event.getPlayer();
     User user = UserRepository.userOf(player);
     int slot = event.getPacket().getIntegers().read(0);
@@ -206,7 +206,7 @@ public final class PacketEventDispatch implements PacketEventSubscriber {
       PacketId.Client.CLOSE_WINDOW
     }
   )
-  public void receiveWindowClose(PacketEvent event) {
+  public void receiveWindowClose(ProtocolPacketEvent event) {
     User user = UserRepository.userOf(event.getPlayer());
     int containerId = event.getPacket().getIntegers().readSafely(0);
     eventEmitter.accept(user, new InventoryCloseEvent(

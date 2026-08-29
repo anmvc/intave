@@ -11,7 +11,7 @@
 
 package de.jpx3.intave.packet.reader;
 
-import com.comphenix.protocol.events.PacketEvent;
+import com.github.retrooper.packetevents.event.ProtocolPacketEvent;
 import de.jpx3.intave.entity.EntityLookup;
 import de.jpx3.intave.user.User;
 import org.bukkit.World;
@@ -28,7 +28,7 @@ public class EntityReader extends AbstractPacketReader implements EntityIterable
     return packet().getIntegers().read(0);
   }
 
-  public @Nullable Entity entityBy(PacketEvent event) {
+  public @Nullable Entity entityBy(ProtocolPacketEvent event) {
     return entityBy(event.getPlayer().getWorld());
   }
 
